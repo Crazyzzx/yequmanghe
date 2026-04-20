@@ -1,0 +1,143 @@
+<!-- pages/map/map.wxml -->
+<view class="container">
+  <!-- 地图标题栏 -->
+  <view class="map-header card">
+    <view class="map-title-row" bindtap="onToggleMapSelect">
+      <view class="map-name">{{currentMap.name}}</view>
+      <view class="map-lv">Lv.{{currentMap.minLevel}}-{{currentMap.maxLevel}}</view>
+      <view class="map-switch">换图 ▾</view>
+    </view>
+    <view class="map-pvp {{currentMap.pvpEnabled ? 'pvp-on' : 'pvp-off'}}">
+      {{currentMap.pvpEnabled ? '⚔️ PvP区域，注意附近玩家' : '🛡️ 安全区域，无法PvP'}}
+    </view>
+  </view>
+
+  <!-- 地图选择 -->
+  <view wx:if="{{showMapSelect}}" class="map-select-panel">
+    <view
+      wx:for="{{maps}}"
+      wx:key="id"
+      class="map-option {{currentMapId === item.id ? 'active' : ''}}"
+      bindtap="onSelectMap"
+      data-id="{{item.id}}"
+    >
+      <view class="mo-name">{{item.name}}</view>
+      <view class="mo-info">Lv.{{item.minLevel}}-{{item.maxLevel}}</view>
+    </view>
+  </view>
+
+  <!-- 怪物列表 -->
+  <view class="section-title">👹 区域怪物</view>
+  <view class="monster-list">
+    <view
+      wx:for="{{currentMap.monsters}}"
+      wx:key="name"
+      class="monster-card"
+    >
+      <view class="monster-info">
+        <view class="monster-name">{{item.name}}</view>
+        <view class="monster-type type-{{item.type}}">
+          {{item.type === 'normal' ? '普通' : item.type === 'elite' ? '精英' : 'BOSS'}}
+        </view>
+        <view class="monster-stats">
+          <text>⚔️{{item.baseAtk}}</text>
+          <text>🛡️{{item.baseDef}}</text>
+          <text>❤️{{item.baseHp}}</text>
+          <text>⭐{{item.exp}}exp</text>
+        </view>
+      </view>
+      <button
+        class="attack-btn {{item.type === 'boss' ? 'boss-btn' : item.type === 'elite' ? 'elite-btn' : ''}}"
+        bindtap="onAttackMonster"
+        data-idx="{{index}}"
+        disabled="{{fighting}}"
+      >{{fighting ? '战斗中...' : '进攻'}}</button>
+    </view>
+  </view>
+
+  <!-- 附近玩家 -->
+  <view wx:if="{{nearbyPlayers.length > 0}}" class="section-title">👤 附近玩家</view>
+  <view class="player-list">
+    <view
+      wx:for="{{nearbyPlayers}}"
+      wx:key="openid"
+      class="player-card"
+    >
+      <view class="player-icon">{{item.classIcon}}</view>
+      <view class="player-info">
+        <view class="player-name">{{item.name}}</view>
+        <view class="player-lv">Lv.{{item.level}} {{item.infamy > 20 ? '🔴' : ''}}</view>
+      </view>
+      <button
+        wx:if="{{currentMap.pvpEnabled}}"
+        class="btn-danger pvp-btn"
+        bindtap="onChallenge"
+        data-idx="{{index}}"
+      >挑战</button>
+    </view>
+  </view>
+</view>
+
+<!-- 战斗结果弹窗 -->
+<view wx:if="{{showBattleModal}}" class="modal-mask">
+  <view class="modal-box">
+    <view class="modal-title {{battleResult.win ? 'win' : 'lose'}}">
+      {{battleResult.win ? '🏆 战斗胜利' : '💀 战斗失败'}}
+    </view>
+    <view wx:if="{{battleResult.win}}" class="battle-rewards">
+      <view class="reward-row">⭐ 经验 +{{battleResult.expGain}}</view>
+      <view class="reward-row">💰 金币 +{{battleResult.goldGain}}</view>
+      <view wx:if="{{battleResult.droppedEquip}}" class="reward-equip">
+        <view class="equip-drop-tip">爆出装备！</view>
+        <view class="equip-name" style="color:{{battleResult.droppedEquip.qualityColor}}">
+          {{battleResult.droppedEquip.slotIcon}} {{battleResult.droppedEquip.name}}
+        </view>
+        <view class="equip-quality" style="color:{{battleResult.droppedEquip.qualityColor}}">
+          【{{battleResult.droppedEquip.qualityName}}】
+        </view>
+      </view>
+    </view>
+    <view wx:else class="battle-lose-tip">你被击败了，已传送回安全区</view>
+    <view class="battle-log-box">
+      <scroll-view scroll-y style="height:240rpx">
+        <view wx:for="{{battleResult.battleLog}}" wx:key="index" class="log-line">{{item}}</view>
+      </scroll-view>
+    </view>
+    <button class="btn-primary" bindtap="onCloseBattleModal">确定</button>
+  </view>
+</view>
+
+<!-- PvP确认弹窗 -->
+<view wx:if="{{showPvpModal}}" class="modal-mask">
+  <view class="modal-box">
+    <view class="modal-title">⚔️ 发起挑战</view>
+    <view class="pvp-info">确定要挑战 <text style="color:#ffd740">{{targetPlayer.name}}</text> 吗？</view>
+    <view class="pvp-info">失败将被传送回安全区</view>
+    <view class="modal-btns">
+      <button class="btn-secondary" bindtap="onCancelPvp">取消</button>
+      <button class="btn-danger" bindtap="onConfirmPvp">开战！</button>
+    </view>
+  </view>
+</view>
+
+<!-- 战利品弹窗 -->
+<view wx:if="{{showLootModal}}" class="modal-mask">
+  <view class="modal-box">
+    <view class="modal-title win">🎁 选择战利品</view>
+    <view class="loot-tip">可从对方身上选取一件装备</view>
+    <scroll-view scroll-y style="max-height:400rpx">
+      <view
+        wx:for="{{lootItems}}"
+        wx:key="id"
+        class="loot-item"
+        bindtap="onSelectLoot"
+        data-id="{{item.id}}"
+      >
+        <view class="loot-icon">{{item.slotIcon}}</view>
+        <view class="loot-name" style="color:{{item.qualityColor}}">{{item.name}}</view>
+        <view class="loot-quality" style="color:{{item.qualityColor}}">【{{item.qualityName || item.qualityKey}}】</view>
+      </view>
+    </scroll-view>
+    <button class="btn-secondary skip-btn" bindtap="onSkipLoot">放弃拾取</button>
+  </view>
+</view>

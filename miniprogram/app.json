@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/create-role/create-role",
+    "pages/index/index",
+    "pages/map/map",
+    "pages/battle/battle",
+    "pages/bag/bag",
+    "pages/role-panel/role-panel"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "野区盲盒",
+    "backgroundColor": "#1a1a2e",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#888888",
+    "selectedColor": "#f5c518",
+    "backgroundColor": "#1a1a2e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "主页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图",
+        "iconPath": "images/tab_map.png",
+        "selectedIconPath": "images/tab_map_active.png"
+      },
+      {
+        "pagePath": "pages/bag/bag",
+        "text": "背包",
+        "iconPath": "images/tab_bag.png",
+        "selectedIconPath": "images/tab_bag_active.png"
+      },
+      {
+        "pagePath": "pages/role-panel/role-panel",
+        "text": "角色",
+        "iconPath": "images/tab_role.png",
+        "selectedIconPath": "images/tab_role_active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "usingComponents": {}
+}

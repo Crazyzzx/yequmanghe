@@ -1,0 +1,52 @@
+<!-- pages/create-role/create-role.wxml -->
+<view class="container">
+  <!-- 步骤1：选择职业 -->
+  <block wx:if="{{step === 1}}">
+    <view class="page-title">选择职业</view>
+    <view class="class-list">
+      <view
+        wx:for="{{classes}}"
+        wx:key="key"
+        class="class-card {{selectedClass === item.key ? 'selected' : ''}}"
+        bindtap="onSelectClass"
+        data-key="{{item.key}}"
+      >
+        <view class="class-icon">{{item.icon}}</view>
+        <view class="class-info">
+          <view class="class-name">{{item.name}}</view>
+          <view class="class-desc">{{item.desc}}</view>
+        </view>
+        <view class="class-stats">
+          <view class="stat-row">攻击 <view class="stat-bar"><view class="stat-fill" style="width:{{item.baseStats.atk / 0.6}}%"></view></view></view>
+          <view class="stat-row">防御 <view class="stat-bar"><view class="stat-fill def" style="width:{{item.baseStats.def / 0.25}}%"></view></view></view>
+          <view class="stat-row">生命 <view class="stat-bar"><view class="stat-fill hp" style="width:{{item.baseStats.hp / 2.1}}%"></view></view></view>
+        </view>
+        <view wx:if="{{selectedClass === item.key}}" class="check-mark">✓</view>
+      </view>
+    </view>
+    <button class="btn-primary next-btn" bindtap="onNextStep">下一步</button>
+  </block>
+
+  <!-- 步骤2：取名 -->
+  <block wx:if="{{step === 2}}">
+    <view class="page-title">为角色命名</view>
+    <view class="name-area">
+      <input
+        class="name-input"
+        placeholder="输入角色名（2-8字符）"
+        bindinput="onNameInput"
+        value="{{roleName}}"
+        maxlength="8"
+      />
+      <view class="name-hint">{{roleName.length}}/8</view>
+    </view>
+    <view class="create-btns">
+      <button class="btn-secondary" bindtap="onBack">上一步</button>
+      <button
+        class="btn-primary create-btn"
+        bindtap="onCreateRole"
+        disabled="{{creating}}"
+      >{{creating ? '创建中...' : '踏上征途'}}</button>
+    </view>
+  </block>
+</view>

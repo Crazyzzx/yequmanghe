@@ -1,0 +1,119 @@
+<!-- pages/role-panel/role-panel.wxml -->
+<view class="container" wx:if="{{role}}">
+  <!-- 角色头部 -->
+  <view class="role-hero card">
+    <view class="hero-top">
+      <view class="hero-icon">{{role.classIcon}}</view>
+      <view class="hero-info">
+        <view class="hero-name">{{role.name}}</view>
+        <view class="hero-class">{{role.className}} · Lv.{{role.level}}</view>
+        <view class="hero-stats-brief">
+          <text>⚔️{{finalStats.atk}}</text>
+          <text>🛡️{{finalStats.def}}</text>
+          <text>❤️{{finalStats.hp}}</text>
+        </view>
+      </view>
+      <view class="hero-right">
+        <view class="hero-gold">💰{{role.gold}}</view>
+        <view class="hero-diamond">💎{{role.diamond}}</view>
+      </view>
+    </view>
+    <!-- EXP -->
+    <view class="exp-row">
+      <view class="exp-label">EXP {{role.exp}}/{{expRequired}}</view>
+      <view class="hp-bar-bg"><view class="hp-bar-fill exp" style="width:{{expPercent}}%"></view></view>
+      <view class="exp-pct">{{expPercent}}%</view>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-row">
+    <view class="tab-item {{tab === 'stats' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="stats">属性</view>
+    <view class="tab-item {{tab === 'skills' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="skills">技能</view>
+    <view class="tab-item {{tab === 'equip' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="equip">装备</view>
+  </view>
+
+  <!-- 属性面板 -->
+  <view wx:if="{{tab === 'stats'}}" class="stats-panel">
+    <view class="stat-group card">
+      <view class="stat-row-item">
+        <view class="sri-label">❤️ 最大生命</view>
+        <view class="sri-val">{{finalStats.hp}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">⚔️ 攻击力</view>
+        <view class="sri-val atk">{{finalStats.atk}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">🛡️ 防御力</view>
+        <view class="sri-val def">{{finalStats.def}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">💨 敏捷</view>
+        <view class="sri-val">{{finalStats.agi}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">🎯 暴击率</view>
+        <view class="sri-val crit">{{finalStats.crit}}%</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">🍀 幸运</view>
+        <view class="sri-val luk">{{finalStats.luk}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">💫 闪避</view>
+        <view class="sri-val">{{finalStats.dodge || 0}}%</view>
+      </view>
+    </view>
+    <view class="record-group card">
+      <view class="stat-row-item">
+        <view class="sri-label">⚔️ 击杀玩家</view>
+        <view class="sri-val">{{role.killCount}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">💀 死亡次数</view>
+        <view class="sri-val">{{role.deathCount}}</view>
+      </view>
+      <view class="stat-row-item">
+        <view class="sri-label">🔴 恶名值</view>
+        <view class="sri-val" style="color:{{role.infamy>50 ? '#ff1744' : role.infamy>20 ? '#ffd740' : '#69f0ae'}}">{{role.infamy}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技能面板 -->
+  <view wx:if="{{tab === 'skills'}}" class="skills-panel">
+    <view
+      wx:for="{{skillList}}"
+      wx:key="key"
+      class="skill-card card {{item.locked ? 'locked' : ''}}"
+    >
+      <view class="skill-top">
+        <view class="skill-name {{item.locked ? '' : 'unlocked'}}">{{item.name}}</view>
+        <view class="skill-cost">MP {{item.cost}} · CD {{item.cooldown}}回合</view>
+      </view>
+      <view class="skill-desc">{{item.desc}}</view>
+      <view wx:if="{{item.locked}}" class="skill-lock-tip">🔒 未解锁</view>
+    </view>
+  </view>
+
+  <!-- 装备概览 -->
+  <view wx:if="{{tab === 'equip'}}" class="equip-panel">
+    <view
+      wx:for="{{SLOTS}}"
+      wx:key="key"
+      class="equip-row card"
+    >
+      <view class="er-slot">{{item.icon}} {{item.name}}</view>
+      <view wx:if="{{role.equips[item.key]}}" class="er-equip">
+        <view class="er-name" style="color:{{role.equips[item.key].qualityColor}}">
+          {{role.equips[item.key].name}}
+        </view>
+        <view class="er-quality" style="color:{{role.equips[item.key].qualityColor}}">
+          【{{role.equips[item.key].qualityName}}】
+        </view>
+      </view>
+      <view wx:else class="er-empty">— 未装备 —</view>
+    </view>
+  </view>
+</view>

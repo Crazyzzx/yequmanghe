@@ -1,0 +1,7 @@
+{
+  "name": "syncPosition",
+  "version": "1.0.0",
+  "description": "同步位置和状态",
+  "main": "index.js",
+  "dependencies": { "wx-server-sdk": "~2.6.3" }
+}

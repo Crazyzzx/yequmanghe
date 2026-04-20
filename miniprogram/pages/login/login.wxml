@@ -1,0 +1,21 @@
+<!-- pages/login/login.wxml -->
+<view class="container">
+  <view class="logo-area">
+    <view class="game-title">🎲 野区盲盒</view>
+    <view class="game-subtitle">打怪·爆装·掠夺装备</view>
+  </view>
+
+  <view class="features">
+    <view class="feature-item">🗡️ 5大职业随心选择</view>
+    <view class="feature-item">🎲 六色装备随机爆率</view>
+    <view class="feature-item">🌍 6大地图逐步解锁</view>
+    <view class="feature-item">⚔️ 实时PvP掠夺装备</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-area">
+    <view class="loading-text">正在读取存档...</view>
+  </view>
+  <view wx:else class="btn-area">
+    <button class="btn-primary enter-btn" bindtap="onEnterGame">开始冒险</button>
+  </view>
+</view>

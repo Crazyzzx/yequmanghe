@@ -1,0 +1,98 @@
+<!-- pages/bag/bag.wxml -->
+<view class="container">
+  <!-- 装备槽 -->
+  <view class="section-title">🛡️ 已装备</view>
+  <view class="equip-slots card">
+    <view
+      wx:for="{{SLOTS}}"
+      wx:key="key"
+      class="slot-item"
+      bindtap="onTapEquipSlot"
+      data-slot="{{item.key}}"
+    >
+      <view wx:if="{{equips[item.key]}}" class="slot-filled" style="border-color:{{equips[item.key].qualityColor}}">
+        <view class="slot-equip-icon">{{equips[item.key].slotIcon}}</view>
+        <view class="slot-equip-name" style="color:{{equips[item.key].qualityColor}}">{{equips[item.key].name}}</view>
+      </view>
+      <view wx:else class="slot-empty">
+        <view class="slot-icon">{{item.icon}}</view>
+        <view class="slot-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 背包过滤 -->
+  <view class="section-title">🎒 背包 ({{role.bag.length}}/{{role.maxBagSize}})</view>
+  <scroll-view scroll-x class="filter-row">
+    <view
+      wx:for="{{qualityFilters}}"
+      wx:key="key"
+      class="filter-tag {{filterQuality === item.key ? 'active' : ''}}"
+      style="{{item.color ? 'border-color:'+item.color+';color:'+item.color : ''}}"
+      bindtap="onFilterChange"
+      data-key="{{item.key}}"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 背包格子 -->
+  <view class="bag-grid">
+    <view
+      wx:for="{{bag}}"
+      wx:key="id"
+      class="bag-item"
+      style="border-color:{{item.qualityColor}}"
+      bindtap="onTapBagItem"
+      data-idx="{{index}}"
+    >
+      <view class="bag-item-icon">{{item.slotIcon}}</view>
+      <view class="bag-item-name" style="color:{{item.qualityColor}}">{{item.name}}</view>
+      <view class="bag-item-lv">Lv.{{item.level}}</view>
+    </view>
+    <!-- 空格子 -->
+    <view
+      wx:for="{{role.maxBagSize - bag.length}}"
+      wx:key="index"
+      class="bag-item empty"
+    ></view>
+  </view>
+</view>
+
+<!-- 装备详情弹窗 -->
+<view wx:if="{{showItemDetail && selectedItem}}" class="modal-mask" bindtap="onCloseDetail">
+  <view class="detail-box" catchtap="">
+    <view class="detail-header" style="border-color:{{selectedItem.qualityColor}}">
+      <view class="detail-icon">{{selectedItem.slotIcon}}</view>
+      <view>
+        <view class="detail-name" style="color:{{selectedItem.qualityColor}}">{{selectedItem.name}}</view>
+        <view class="detail-quality" style="color:{{selectedItem.qualityColor}}">【{{selectedItem.qualityName}}】· Lv.{{selectedItem.level}}</view>
+      </view>
+    </view>
+
+    <!-- 主属性 -->
+    <view class="detail-attrs">
+      <view wx:for="{{selectedItem.attrs}}" wx:key="*this" class="attr-row">
+        <text class="attr-key">{{index}}</text>
+        <text class="attr-val">+{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 词缀 -->
+    <view wx:if="{{selectedItem.affixes.length > 0}}" class="detail-affixes">
+      <view class="affix-title">特殊词缀</view>
+      <view wx:for="{{selectedItem.affixes}}" wx:key="key" class="affix-row">
+        ✦ {{item.name}} +{{item.value}}{{item.type === 'percent' ? '%' : ''}}
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="detail-btns">
+      <view wx:if="{{!selectedItem.fromSlot}}">
+        <button class="btn-primary" bindtap="onEquipItem">装备</button>
+      </view>
+      <view wx:else class="equip-actions">
+        <button class="btn-secondary" bindtap="onUnequipItem">卸下</button>
+      </view>
+      <button wx:if="{{!selectedItem.fromSlot}}" class="btn-danger drop-btn" bindtap="onDropItem">丢弃</button>
+    </view>
+  </view>
+</view>

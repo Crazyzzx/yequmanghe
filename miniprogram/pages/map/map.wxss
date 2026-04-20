@@ -1,0 +1,105 @@
+/* pages/map/map.wxss */
+.container { padding: 20rpx 24rpx 160rpx; }
+.map-header {}
+.map-title-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 12rpx; }
+.map-name { font-size: 40rpx; font-weight: bold; color: #ffd740; flex: 1; }
+.map-lv   { font-size: 24rpx; color: rgba(255,255,255,0.5); }
+.map-switch { font-size: 24rpx; color: #40c4ff; }
+.pvp-on  { font-size: 24rpx; color: #ff6e6e; }
+.pvp-off { font-size: 24rpx; color: #69f0ae; }
+
+.map-select-panel {
+  background: #16213e;
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255,255,255,0.1);
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+.map-option { padding: 24rpx; border-bottom: 1rpx solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; }
+.map-option.active { background: rgba(255,215,64,0.1); }
+.mo-name { font-size: 28rpx; color: #fff; }
+.mo-info { font-size: 24rpx; color: rgba(255,255,255,0.4); }
+
+.section-title { font-size: 30rpx; color: rgba(255,255,255,0.5); margin: 30rpx 0 16rpx; }
+
+.monster-list { display: flex; flex-direction: column; gap: 16rpx; }
+.monster-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255,255,255,0.1);
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+}
+.monster-info { flex: 1; }
+.monster-name { font-size: 30rpx; font-weight: bold; color: #fff; margin-bottom: 6rpx; }
+.monster-type { font-size: 22rpx; display: inline-block; padding: 4rpx 12rpx; border-radius: 10rpx; margin-bottom: 8rpx; }
+.type-normal { background: rgba(255,255,255,0.1); color: #aaa; }
+.type-elite  { background: rgba(64,196,255,0.15); color: #40c4ff; }
+.type-boss   { background: rgba(255,23,68,0.15);  color: #ff1744; }
+.monster-stats { display: flex; gap: 14rpx; font-size: 22rpx; color: rgba(255,255,255,0.5); }
+.attack-btn {
+  background: linear-gradient(135deg, #ff6e6e, #c62828);
+  color: #fff;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  padding: 16rpx 30rpx;
+  border: none;
+  flex-shrink: 0;
+}
+.elite-btn { background: linear-gradient(135deg, #40c4ff, #0077b6); }
+.boss-btn  { background: linear-gradient(135deg, #ff1744, #7b0000); }
+
+.player-list { display: flex; flex-direction: column; gap: 16rpx; }
+.player-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255,255,255,0.1);
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.player-icon { font-size: 52rpx; }
+.player-info { flex: 1; }
+.player-name { font-size: 28rpx; color: #fff; }
+.player-lv   { font-size: 24rpx; color: rgba(255,255,255,0.5); }
+.pvp-btn { font-size: 24rpx; padding: 14rpx 28rpx; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.modal-box {
+  background: #16213e;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(255,255,255,0.15);
+  padding: 40rpx 32rpx;
+  width: 640rpx;
+}
+.modal-title { font-size: 40rpx; font-weight: bold; text-align: center; margin-bottom: 24rpx; }
+.modal-title.win  { color: #ffd740; }
+.modal-title.lose { color: #ff6e6e; }
+.battle-rewards { margin-bottom: 20rpx; }
+.reward-row { font-size: 28rpx; color: #69f0ae; margin-bottom: 10rpx; }
+.reward-equip { background: rgba(255,215,64,0.08); border-radius: 12rpx; padding: 16rpx; margin-top: 10rpx; }
+.equip-drop-tip { font-size: 24rpx; color: rgba(255,255,255,0.5); margin-bottom: 8rpx; }
+.equip-name { font-size: 32rpx; font-weight: bold; }
+.equip-quality { font-size: 24rpx; margin-top: 4rpx; }
+.battle-lose-tip { font-size: 28rpx; color: #ff6e6e; text-align: center; margin-bottom: 20rpx; }
+.battle-log-box { background: rgba(0,0,0,0.3); border-radius: 12rpx; padding: 16rpx; margin-bottom: 24rpx; }
+.log-line { font-size: 22rpx; color: rgba(255,255,255,0.6); margin-bottom: 6rpx; }
+.pvp-info { text-align: center; font-size: 28rpx; color: rgba(255,255,255,0.7); margin-bottom: 12rpx; }
+.modal-btns { display: flex; gap: 20rpx; margin-top: 24rpx; }
+.loot-tip { font-size: 24rpx; color: rgba(255,255,255,0.5); text-align: center; margin-bottom: 16rpx; }
+.loot-item {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 20rpx; border-bottom: 1rpx solid rgba(255,255,255,0.05);
+}
+.loot-icon  { font-size: 40rpx; }
+.loot-name  { flex: 1; font-size: 28rpx; font-weight: bold; }
+.loot-quality { font-size: 24rpx; }
+.skip-btn { margin-top: 20rpx; width: 100%; }

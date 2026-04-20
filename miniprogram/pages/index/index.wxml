@@ -1,0 +1,78 @@
+<!-- pages/index/index.wxml -->
+<view class="container" wx:if="{{role}}">
+  <!-- 顶部角色信息 -->
+  <view class="role-header card">
+    <view class="role-top">
+      <view class="role-avatar">{{role.classIcon}}</view>
+      <view class="role-basic">
+        <view class="role-name">{{role.name}}</view>
+        <view class="role-class">{{role.className}} · Lv.{{role.level}}</view>
+        <view wx:if="{{infamyLevel}}" class="infamy-tag">{{infamyLevel}}</view>
+      </view>
+      <view class="role-gold">💰 {{role.gold}}</view>
+    </view>
+
+    <!-- HP条 -->
+    <view class="bar-row">
+      <view class="bar-label">HP</view>
+      <view class="hp-bar-bg">
+        <view class="hp-bar-fill" style="width:{{hpPercent}}%"></view>
+      </view>
+      <view class="bar-val">{{role.hp}}/{{finalStats.hp}}</view>
+    </view>
+
+    <!-- MP条 -->
+    <view class="bar-row">
+      <view class="bar-label">MP</view>
+      <view class="hp-bar-bg">
+        <view class="hp-bar-fill mp" style="width:{{role.mp / role.maxMp * 100}}%"></view>
+      </view>
+      <view class="bar-val">{{role.mp}}/{{role.maxMp}}</view>
+    </view>
+
+    <!-- 经验条 -->
+    <view class="bar-row">
+      <view class="bar-label">EXP</view>
+      <view class="hp-bar-bg">
+        <view class="hp-bar-fill exp" style="width:{{expPercent}}%"></view>
+      </view>
+      <view class="bar-val">{{expPercent}}%</view>
+    </view>
+  </view>
+
+  <!-- 当前位置 -->
+  <view class="location card">
+    <view class="loc-title">📍 当前位置</view>
+    <view class="loc-name">{{currentMap.name}}</view>
+    <view class="loc-info">适合等级 {{currentMap.minLevel}}-{{currentMap.maxLevel}} · 装备等级 {{currentMap.equipLvRange[0]}}-{{currentMap.equipLvRange[1]}}</view>
+    <view class="loc-pvp {{currentMap.pvpEnabled ? 'pvp-on' : 'pvp-off'}}">
+      {{currentMap.pvpEnabled ? '⚔️ PvP区域' : '🛡️ 安全区域'}}
+    </view>
+  </view>
+
+  <!-- 属性速览 -->
+  <view class="stats-grid card">
+    <view class="stat-item"><view class="stat-val">{{finalStats.atk}}</view><view class="stat-name">攻击</view></view>
+    <view class="stat-item"><view class="stat-val">{{finalStats.def}}</view><view class="stat-name">防御</view></view>
+    <view class="stat-item"><view class="stat-val">{{finalStats.agi}}</view><view class="stat-name">敏捷</view></view>
+    <view class="stat-item"><view class="stat-val">{{finalStats.crit}}%</view><view class="stat-name">暴击</view></view>
+    <view class="stat-item"><view class="stat-val">{{finalStats.luk}}</view><view class="stat-name">幸运</view></view>
+    <view class="stat-item"><view class="stat-val">{{role.killCount}}</view><view class="stat-name">击杀</view></view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="action-grid">
+    <view class="action-btn" bindtap="onGoMap">
+      <view class="action-icon">🗺️</view>
+      <view class="action-text">进入地图</view>
+    </view>
+    <view class="action-btn" bindtap="onGoBag">
+      <view class="action-icon">🎒</view>
+      <view class="action-text">打开背包</view>
+    </view>
+    <view class="action-btn" bindtap="onGoRest">
+      <view class="action-icon">🏕️</view>
+      <view class="action-text">原地休息</view>
+    </view>
+  </view>
+</view>
